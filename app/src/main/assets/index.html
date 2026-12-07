@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Álbum ACT · Arte, Ciencia y Tecnología</title>
+<style>
+:root{--bg:#efe6d2;--pg:#fffaf0;--ink:#2a2118;--mute:#6b5d4a;--line:#d8c9a8;--c:#3b82f6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1020;--pg:#141b30;--ink:#eef2ff;--mute:#9aa6c6;--line:#2a3558}}
+:root[data-theme="dark"]{--bg:#0b1020;--pg:#141b30;--ink:#eef2ff;--mute:#9aa6c6;--line:#2a3558}
+html{height:100%}*{box-sizing:border-box}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif;padding:0 12px 24px}
+header{max-width:900px;margin:0 auto;display:flex;justify-content:space-between;align-items:baseline;padding:14px 4px 4px}
+h1{margin:0;font-size:1.5rem;letter-spacing:.08em;color:var(--c)}#cnt{color:var(--mute);font-size:.9rem}
+#tabs,#nv{max-width:900px;margin:8px auto;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+button{font:600 .9rem Georgia,serif;cursor:pointer;border:1px solid var(--line);background:var(--pg);color:var(--ink);border-radius:999px;padding:.5rem 1rem}
+button.on{background:var(--c);color:#fff;border-color:var(--c)}
+#bk{max-width:900px;margin:12px auto;display:grid;grid-template-columns:1fr 1.25fr;gap:14px}
+@media(max-width:640px){#bk{grid-template-columns:1fr}}
+.fl{animation:fl .35s ease}@keyframes fl{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.pg{background:var(--pg);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.l{display:flex;flex-direction:column;align-items:center;gap:10px}
+.st{position:relative;width:100%;max-width:250px;aspect-ratio:3/4;border:7px solid #fff;border-radius:10px;overflow:hidden;cursor:pointer;transform:rotate(-2deg);box-shadow:0 6px 16px rgba(0,0,0,.3);background:repeating-linear-gradient(45deg,transparent 0 10px,rgba(128,128,128,.12) 10px 20px);outline:3px dashed var(--line);outline-offset:-10px}
+.st.on{outline:0;animation:pop .45s}@keyframes pop{0%{transform:scale(1.25) rotate(8deg);opacity:0}100%{transform:rotate(-2deg);opacity:1}}
+.st img{width:100%;height:100%;object-fit:cover;display:block}
+.emp{height:100%;display:grid;place-content:center;text-align:center;color:var(--mute);font-size:.95rem}
+.mono{height:100%;display:grid;place-content:center;text-align:center;color:#fff;font-size:4rem;font-weight:700;text-shadow:0 3px 8px rgba(0,0,0,.4)}.mono span{font-size:2.2rem}
+.no{position:absolute;top:6px;left:6px;background:var(--c);color:#fff;border-radius:8px;padding:0 8px;font-size:.85rem}
+.nm{font-weight:700;text-align:center}
+.r small{color:var(--c);letter-spacing:.12em;font-weight:700}.r h2{margin:.3rem 0;font-size:1.7rem}.y{color:var(--mute);font-style:italic;margin-top:0}
+#ix2{max-width:900px;margin:12px auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.cell{padding:.6rem 0;border-radius:10px}.cell.s{color:#fff;border:0}
+#msg{text-align:center;color:var(--mute);font-size:.85rem;min-height:1.2em}
+</style></head><body>
+<header><h1>ÁLBUM ACT</h1><span id="cnt"></span></header>
+<nav id="tabs"></nav><main id="bk"></main>
+<div id="nv"><button id="pv">◀</button><button id="ix">▦ Índice</button><button id="nx">▶</button></div><p id="msg"></p>
+<input type="file" id="fi" accept="image/*" hidden>
+<script>
+const SEC=[
+{k:'arte',n:'Arte',e:'🎨',c:'#3b82f6',t:`Leonardo da Vinci|1452–1519|Pintor e inventor renacentista|Pintó La Gioconda y La última cena. Llenó cuadernos con estudios de anatomía, agua y máquinas voladoras adelantados a su época.
+Miguel Ángel|1475–1564|Escultor y pintor|Esculpió el David y pintó la bóveda de la Capilla Sixtina trabajando años sobre andamios. Se consideraba, ante todo, escultor.
+Rafael Sanzio|1483–1520|Pintor del Renacimiento|Maestro de la armonía; pintó La escuela de Atenas en el Vaticano. Murió a los 37 años, en plena fama.
+Sandro Botticelli|1445–1510|Pintor florentino|Autor de El nacimiento de Venus y La primavera, con líneas elegantes y temas mitológicos para la familia Médici.
+Rembrandt|1606–1669|Pintor y grabador neerlandés|Maestro de la luz y la sombra; La ronda de noche es su obra más célebre. Pintó decenas de autorretratos a lo largo de su vida.
+Johannes Vermeer|1632–1675|Pintor neerlandés|Retrató escenas cotidianas con una luz delicada; La joven de la perla es su obra más famosa. Se conservan unas 35 pinturas suyas.
+Diego Velázquez|1599–1660|Pintor de la corte española|Pintor del rey Felipe IV; su obra Las meninas juega con el espacio y la mirada, y sigue inspirando a artistas.
+Artemisia Gentileschi|1593–c. 1656|Pintora barroca|Fue una de las primeras mujeres admitidas en la Academia de Florencia. Pintó heroínas bíblicas con fuerza y dramatismo.
+Francisco de Goya|1746–1828|Pintor y grabador español|Retrató a la corte y denunció la guerra en Los fusilamientos del 3 de mayo. Pintó sus Pinturas negras ya sordo.
+Katsushika Hokusai|1760–1849|Artista japonés del ukiyo-e|Creó La gran ola de Kanagawa, su estampa más conocida. Cambió de nombre decenas de veces y siguió aprendiendo hasta su vejez.
+Claude Monet|1840–1926|Pintor impresionista|Su cuadro Impresión, sol naciente dio nombre al impresionismo. Pintó sus nenúfares durante décadas en su jardín de Giverny.
+Vincent van Gogh|1853–1890|Pintor posimpresionista|Pintó La noche estrellada y Los girasoles con pinceladas vibrantes. Vendió muy pocas obras en vida y hoy es uno de los más queridos.
+Pablo Picasso|1881–1973|Pintor y escultor español|Cofundó el cubismo con Georges Braque y pintó el Guernica. Dejó una obra enorme: pintura, escultura, cerámica y grabado.
+Salvador Dalí|1904–1989|Pintor surrealista|Famoso por La persistencia de la memoria y sus relojes blandos. Mezcló sueños, ciencia y espectáculo con un estilo inconfundible.
+Georgia O’Keeffe|1887–1986|Pintora estadounidense|Pintó flores ampliadas y paisajes del desierto de Nuevo México. Se le llama «madre del modernismo estadounidense».
+Diego Rivera|1886–1957|Muralista mexicano|Pintó grandes murales sobre la historia y el pueblo de México, como los del Palacio Nacional en la Ciudad de México.
+José Clemente Orozco|1883–1949|Muralista mexicano|Uno de los tres grandes del muralismo; sus murales en el Hospicio Cabañas de Guadalajara son Patrimonio de la Humanidad.
+Frida Kahlo|1907–1954|Pintora mexicana|Convirtió su vida y su dolor en arte: gran parte de sus cuadros son autorretratos. Su Casa Azul, en Coyoacán, es hoy museo.
+Remedios Varo|1908–1963|Pintora surrealista|Nacida en España, desarrolló su obra en México. Sus cuadros mezclan alquimia, ciencia y fantasía con gran detalle.
+Rufino Tamayo|1899–1991|Pintor oaxaqueño|De origen zapoteca, buscó un arte propio con color intenso y raíces mexicanas. Fundó con su esposa Olga el Museo Tamayo.`},
+{k:'ciencia',n:'Ciencia',e:'🔬',c:'#0d9488',t:`Hipatia de Alejandría|c. 360–415|Matemática y astrónoma|Enseñó matemáticas, astronomía y filosofía en Alejandría. Es símbolo del pensamiento libre y del papel de las mujeres en la ciencia.
+Nicolás Copérnico|1473–1543|Astrónomo polaco|Propuso que la Tierra gira alrededor del Sol, no al revés. Su libro De revolutionibus inició una revolución científica.
+Johannes Kepler|1571–1630|Astrónomo alemán|Descubrió que los planetas se mueven en elipses y formuló tres leyes del movimiento planetario.
+Galileo Galilei|1564–1642|Astrónomo y físico|Mejoró el telescopio y observó las lunas de Júpiter y las fases de Venus. Defendió las ideas de Copérnico.
+Isaac Newton|1643–1727|Físico y matemático|Formuló la ley de gravitación universal y las leyes del movimiento. Estudió la luz y desarrolló el cálculo.
+Antoine Lavoisier|1743–1794|Químico francés|Mostró que la materia se conserva en las reacciones químicas y dio nombre al oxígeno. Es llamado padre de la química moderna.
+Charles Darwin|1809–1882|Naturalista británico|Tras viajar en el Beagle propuso la evolución por selección natural en El origen de las especies (1859).
+Gregor Mendel|1822–1884|Monje y botánico|Cruzó miles de plantas de chícharo y descubrió las leyes básicas de la herencia, base de la genética.
+Louis Pasteur|1822–1895|Químico y microbiólogo|Demostró el papel de los microbios en las enfermedades, creó la pasteurización y la vacuna contra la rabia.
+James Clerk Maxwell|1831–1879|Físico escocés|Unificó electricidad, magnetismo y luz en unas ecuaciones que hacen posibles la radio y la tecnología inalámbrica.
+Santiago Ramón y Cajal|1852–1934|Neurocientífico español|Dibujó las neuronas con asombrosa precisión y demostró que son células individuales. Recibió el Nobel en 1906.
+Marie Curie|1867–1934|Física y química|Estudió la radiactividad y descubrió el polonio y el radio. Ganó dos premios Nobel: Física (1903) y Química (1911).
+Lise Meitner|1878–1968|Física austriaca|Junto con Otto Frisch explicó la fisión nuclear en 1938. El elemento meitnerio lleva su nombre.
+Albert Einstein|1879–1955|Físico teórico|Formuló la teoría de la relatividad y explicó el efecto fotoeléctrico, por el que recibió el Nobel de Física en 1921.
+Alexander Fleming|1881–1955|Bacteriólogo escocés|Descubrió la penicilina en 1928 al notar que un moho frenaba el crecimiento de bacterias. Compartió el Nobel de 1945.
+Rita Levi-Montalcini|1909–2012|Neuróloga italiana|Descubrió el factor de crecimiento nervioso y ganó el Nobel de Medicina en 1986. Investigó hasta edad muy avanzada.
+Rosalind Franklin|1920–1958|Química y cristalógrafa|Su Fotografía 51 del ADN fue clave para descubrir la estructura de doble hélice de la molécula de la vida.
+Carl Sagan|1934–1996|Astrónomo y divulgador|Acercó el cosmos al público con la serie Cosmos y participó en misiones de la NASA, como los discos de oro de las Voyager.
+Stephen Hawking|1942–2018|Físico teórico|Estudió los agujeros negros y el origen del universo. Escribió Breve historia del tiempo pese a vivir con ELA.
+Mario Molina|1943–2020|Químico mexicano|Demostró que los gases CFC dañan la capa de ozono. Ganó el Nobel de Química en 1995 junto con Crutzen y Rowland.`},
+{k:'tecnologia',n:'Tecnología',e:'⚙️',c:'#d97706',t:`Zhang Heng|78–139|Inventor y astrónomo chino|Creó un sismoscopio para detectar sismos lejanos y mejoró la astronomía y la cartografía durante la dinastía Han.
+Al-Jazari|1136–1206|Ingeniero e inventor|Escribió un libro de ingenios mecánicos con relojes de agua, autómatas y bombas, precursores de la robótica.
+Johannes Gutenberg|c. 1400–1468|Impresor alemán|Perfeccionó la imprenta de tipos móviles en Europa, abaratando los libros y difundiendo el conocimiento.
+James Watt|1736–1819|Ingeniero escocés|Mejoró la máquina de vapor e impulsó la Revolución Industrial. La unidad de potencia, el watt, lleva su nombre.
+Alessandro Volta|1745–1827|Físico italiano|Inventó la pila voltaica en 1800, la primera batería eléctrica. El volt honra su nombre.
+Ada Lovelace|1815–1852|Matemática británica|Escribió el primer algoritmo pensado para una máquina, la analítica de Babbage. Se le considera la primera programadora.
+Thomas Edison|1847–1931|Inventor estadounidense|Patentó el fonógrafo y desarrolló una bombilla eléctrica práctica. Creó uno de los primeros laboratorios de investigación industrial.
+Alexander Graham Bell|1847–1922|Inventor del teléfono|Patentó el teléfono en 1876. Dedicó gran parte de su vida a la enseñanza de personas sordas.
+Nikola Tesla|1856–1943|Ingeniero e inventor|Impulsó la corriente alterna y el motor de inducción, base de la electricidad actual. Soñó con transmitir energía sin cables.
+Guglielmo Marconi|1874–1937|Ingeniero italiano|Desarrolló la telegrafía sin hilos y envió señales a través del Atlántico en 1901. Ganó el Nobel de Física en 1909.
+Wilbur y Orville Wright|1867–1912 · 1871–1948|Pioneros de la aviación|En 1903 realizaron en Kitty Hawk el primer vuelo con motor y control. Antes de volar construyeron su propio túnel de viento.
+Hedy Lamarr|1914–2000|Actriz e inventora|Junto a George Antheil patentó un sistema de salto de frecuencias, idea relacionada con tecnologías como el Wi-Fi y el Bluetooth.
+Grace Hopper|1906–1992|Científica de la computación|Creó uno de los primeros compiladores y promovió lenguajes cercanos al inglés, como COBOL. Fue contralmirante de la Marina de EE. UU.
+Alan Turing|1912–1954|Matemático británico|Formalizó la idea de computación con la máquina de Turing y ayudó a descifrar el código Enigma en la Segunda Guerra Mundial.
+Katherine Johnson|1918–2020|Matemática de la NASA|Calculó trayectorias de misiones como Mercury y Apolo 11 con gran precisión. Recibió la Medalla Presidencial de la Libertad.
+Guillermo González Camarena|1917–1965|Inventor mexicano|Desarrolló un sistema de televisión a color, patentado en 1940, cuyas ideas se aprovecharon en cámaras de misiones espaciales.
+Stephanie Kwolek|1923–2014|Química estadounidense|Inventó el Kevlar, una fibra cinco veces más resistente que el acero a igual peso, usada en chalecos antibalas.
+Luis Ernesto Miramontes|1925–2004|Químico mexicano|A los 26 años sintetizó la noretisterona, base de la primera píldora anticonceptiva oral.
+Tim Berners-Lee|1955–|Científico británico|Inventó la World Wide Web en 1989 en el CERN y defendió que fuera abierta y gratuita para todos.
+Margaret Hamilton|1936–|Ingeniera de software|Dirigió el desarrollo del software de a bordo del programa Apolo y popularizó el término «ingeniería de software».`}];
+const P=[];SEC.forEach((s,si)=>s.t.split('\n').forEach((l,j)=>{const[a,b,c,d]=l.split('|');P.push({id:s.k+j,si,n:j+1,no:P.length+1,name:a,y:b,r:c,b:d})}));
+const $=q=>document.querySelector(q);let i=0,v='b',st={s:{},m:{}};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('act-album')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('act-album',JSON.stringify(st))}catch(e){$('#msg').textContent='No hay espacio para más imágenes en este dispositivo.'}};
+const ini=n=>n.split(' ').filter(w=>/^[A-ZÁÉÍÓÚ]/.test(w)).slice(0,2).map(w=>w[0]).join('');
+SEC.forEach((s,k)=>{const b=document.createElement('button');b.className='tb';b.textContent=s.e+' '+s.n;b.onclick=()=>{i=k*20;v='b';render()};$('#tabs').appendChild(b)});
+function rs(f,cb){const r=new FileReader();r.onload=()=>{const m=new Image();m.onload=()=>{const W=300,H=400,c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/m.width,H/m.height);c.getContext('2d').drawImage(m,(W-m.width*k)/2,(H-m.height*k)/2,m.width*k,m.height*k);cb(c.toDataURL('image/jpeg',.8))};m.src=r.result};r.readAsDataURL(f)}
+function render(){
+ const p=P[i],s=SEC[p.si],bk=$('#bk');
+ document.documentElement.style.setProperty('--c',s.c);
+ $('#cnt').textContent=Object.keys(st.s).length+' / 60 pegadas';
+ document.querySelectorAll('.tb').forEach((b,k)=>b.classList.toggle('on',k==p.si&&v=='b'));
+ $('#ix').classList.toggle('on',v=='i');$('#msg').textContent='';
+ if(v=='i'){bk.id='ix2';bk.innerHTML=P.map((q,k)=>`<button class="cell ${st.s[q.id]?'s':''}" data-k="${k}" style="${st.s[q.id]?'background:'+SEC[q.si].c:''}">${q.no}</button>`).join('');
+  bk.onclick=e=>{const b=e.target.closest('[data-k]');if(b){i=+b.dataset.k;v='b';render()}};return}
+ bk.id='bk';bk.onclick=null;
+ const on=st.s[p.id],im=st.m[p.id];
+ bk.innerHTML=`<div class="pg l"><div class="st ${on?'on':''}" id="stk" style="${on&&!im?'background:linear-gradient(135deg,'+s.c+',#1f2937)':''}">${on?(im?`<img src="${im}" alt="${p.name}">`:`<div class="mono">${ini(p.name)}<span>${s.e}</span></div>`):`<div class="emp">Nº ${p.no}<br>Toca para pegar</div>`}<b class="no">${p.no}</b></div><div class="nm">${p.name}</div><button id="up">📷 Subir imagen</button></div><div class="pg r"><small>${s.n.toUpperCase()} · PÁGINA ${p.n} DE 20</small><h2>${p.name}</h2><p class="y">${p.y} · ${p.r}</p><p>${p.b}</p></div>`;
+ bk.classList.remove('fl');void bk.offsetWidth;bk.classList.add('fl');
+ $('#stk').onclick=()=>{if(on)delete st.s[p.id];else st.s[p.id]=1;save();render()};
+ $('#up').onclick=()=>$('#fi').click();
+ $('#fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)rs(f,u=>{st.m[p.id]=u;st.s[p.id]=1;save();render()})};
+}
+const go=d=>{i=(i+d+60)%60;v='b';render()};
+$('#pv').onclick=()=>go(-1);$('#nx').onclick=()=>go(1);$('#ix').onclick=()=>{v=v=='i'?'b':'i';render()};
+document.addEventListener('keydown',e=>{if(e.key=='ArrowLeft')go(-1);if(e.key=='ArrowRight')go(1)});
+render();
+</script></body></html>
